@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SISPENA - Login</title>
+    <link rel="stylesheet" href="login-style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Section -->
+        <div class="left-section">
+            <div class="welcome-badge">
+                <div class="badge-icon">W</div>
+                <span>Welcome</span>
+            </div>
+            
+            <div class="logo-section">
+                <div class="logo-circle">
+                    <svg class="logo-icon" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Settings Icon -->
+                        <circle cx="50" cy="50" r="8" fill="white"/>
+                        <path d="M50 35 L55 40 L50 45 L45 40 Z" fill="white"/>
+                        <path d="M50 65 L55 60 L50 55 L45 60 Z" fill="white"/>
+                        <path d="M35 50 L40 55 L45 50 L40 45 Z" fill="white"/>
+                        <path d="M65 50 L60 55 L55 50 L60 45 Z" fill="white"/>
+                        
+                        <!-- Book Icon -->
+                        <rect x="42" y="52" width="16" height="20" rx="1" fill="white"/>
+                        <line x1="46" y1="56" x2="54" y2="56" stroke="#2563EB" stroke-width="1.5"/>
+                        <line x1="46" y1="60" x2="54" y2="60" stroke="#2563EB" stroke-width="1.5"/>
+                        <line x1="46" y1="64" x2="52" y2="64" stroke="#2563EB" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <h1 class="system-title">SISPENA</h1>
+                <p class="system-subtitle">Sistem Pengelolaan Persandian & Armada</p>
+                <button class="login-btn-left">Login</button>
+            </div>
+        </div>
+
+        <!-- Right Section -->
+        <div class="right-section">
+            <div class="login-form-container">
+                <h2 class="login-title">LOGIN</h2>
+                
+                <form class="login-form">
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="#333" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <input type="text" placeholder="Masukkan Username" class="input-field" required>
+                    </div>
+
+                    <div class="input-group">
+                        <div class="input-icon">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="11" width="14" height="10" rx="2" stroke="#333" stroke-width="2"/>
+                                <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="#333" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <input type="password" id="password" placeholder="Masukkan Password" class="input-field" required>
+                        <button type="button" class="toggle-password" onclick="togglePassword()">
+                            <svg id="eye-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="12" cy="12" r="3" stroke="#666" stroke-width="2"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <div class="forgot-password">
+                        <a href="#">Lupa Password?</a>
+                    </div>
+
+                    <button type="submit" class="login-btn">Login</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const eyeIcon = document.getElementById('eye-icon');
+            
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                eyeIcon.innerHTML = '<path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#666" stroke-width="2"/><line x1="1" y1="1" x2="23" y2="23" stroke="#666" stroke-width="2"/>';
+            } else {
+                passwordInput.type = 'password';
+                eyeIcon.innerHTML = '<path d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z" stroke="#666" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" stroke="#666" stroke-width="2"/>';
+            }
+        }
+    </script>
+</body>
+</html>
